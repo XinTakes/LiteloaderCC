@@ -4,7 +4,7 @@
 
 [Back to LiteLoaderCC](../../README.en.md) · [First plugin](#your-first-plugin) · [Manifest](#manifest) · [Lifecycle](#lifecycle) · [API](#plugin-api) · [Updates](#releases-and-updates) · [Logs](#logs-and-troubleshooting)
 
-This guide covers `claude-plugin-host` 1.1.0. The reference environment is Electron 45.7.0 with Node.js 24.23.0.
+This guide covers `claude-plugin-host` 1.3.0. The reference environment is Electron 45.7.0 with Node.js 24.23.0.
 
 ## Your first plugin
 
@@ -174,6 +174,7 @@ Set `version` to a stable version such as `1.2.3`, commit, and push the matching
 The updater reads **tagged repository files** through jsDelivr, not release attachments. Include runtime files in the tag and publish a new version for fixes. Don't move or reuse tags.
 
 - The panel caches update checks for 30 minutes. **Check for updates** forces a refresh. Users choose when to install, then restart Claude.
+- The panel also compares the host version with the newest LiteLoaderCC tag and links to the new installer. The loader and built-in plugins without their own repository only update that way, so raise `HOST_VERSION` in `loader/plugin-host/main.cjs` with every installer release. A test checks that both match.
 - Updates require a matching plugin ID and valid file hashes. The updater rolls back failed writes. Files absent from the new version remain in place.
 - The updater skips top-level dotfiles, prereleases, symlinked plugin directories, and Git checkouts. The package limit is 500 files and 20 MB total.
 

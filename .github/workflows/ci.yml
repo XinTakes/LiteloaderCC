@@ -3,7 +3,16 @@ name: CI
 on:
   push:
     branches: [main]
+    # 只改了这些文件时不用测试；同时改了别的文件仍会运行。
+    paths-ignore:
+      - 'site/**'
+      - 'docs/**'
+      - '**/*.md'
   pull_request:
+    paths-ignore:
+      - 'site/**'
+      - 'docs/**'
+      - '**/*.md'
 
 permissions:
   contents: read
@@ -24,8 +33,8 @@ jobs:
           node-version: 24
       - name: Check the translations
         run: node installer/check-i18n.mjs
-      - name: Test the home plugin
-        run: node --test tests/updates.test.cjs tests/claude-code.test.cjs
+      - name: Test the home plugin and the backup
+        run: node --test tests/updates.test.cjs tests/claude-code.test.cjs tests/installer-backup.test.cjs
       - name: Test the installer
         working-directory: installer/src-tauri
         run: cargo test --locked --lib
