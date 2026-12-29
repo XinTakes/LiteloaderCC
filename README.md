@@ -12,14 +12,55 @@
 
 <p align="center"><strong>给 Claude Desktop 装上插件，Fuck Claude！</strong></p>
 
+> [!IMPORTANT]
+> **WJZ_P：感谢大家的传播与支持！(・ω・)ノ**
+>
+> | 时间（UTC+8） | 发生了什么 |
+> | --- | --- |
+> | 12 月 27 日 约 02:00 | 我在 [Linux Do](https://linux.do/t/topic/3436061) 发帖公开 `umber-finch` 的完整拆解 |
+> | 12 月 27 日 中午 | [V2EX](https://www.v2ex.com/t/1267917)、[B站](https://www.bilibili.com/opus/1286375454288117800) 相继发布，大家开始扩散 |
+> | 12 月 28 日 11:03 | 官方上传新版 **20.3155.2**，`umber-finch` **消失了** |
+>
+> **从发帖到模块消失，只过了约 33 小时。** 这到底是不是巧合呢？(¬‿¬)
+>
+> 现已确认：Claude 桌面端 **20.3155.2** 的 **Windows 和 macOS 版均已移除 `umber-finch` 设备检查模块**。官方安装包中不再包含 `umber-finch.bin`，`app.asar` 中的相关代码也已全部消失；Linux 版的 `app.asar` 中同样没有发现。
+>
+> 不过还是要提醒大家：现在下掉了，不代表以后不会再加回来，也可能换一种形式出现，其他数据上报也仍需留意。后续版本我会继续关注。( •̀ω•́ )✧
+>
+> 所以，升级到 20.3155.2 之后，再为了应对 `umber-finch` 下载本插件，意义已经不大了。不过既然你都看到这里了，**点个 Star ⭐ 再走吧！**(๑•̀ㅂ•́)و✧
+>
+> **完整证据：[20.3155.2 核验记录](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.2/verification.json)** · [Claude 风控上报披露报告](https://github.com/LiteLoaderCC/claude-risk-control-report) · [umber-finch 原始证据](https://github.com/LiteLoaderCC/claude-risk-control-report/tree/main/evidence/umber-finch)
+
 <p align="center">
   <a href="#为什么做这个">为什么做这个</a> ·
   <a href="#claude-采集了什么">隐私调查</a> ·
+  <a href="https://github.com/LiteLoaderCC/claude-risk-control-report">风控披露报告</a> ·
   <a href="#安装">下载与使用</a> ·
   <a href="#插件">插件</a> ·
   <a href="#写一个插件">开发</a> ·
   <a href="#风险">风险</a>
 </p>
+
+> [!WARNING]
+> <a href="https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump"><img src="docs/images/community-coin.png" alt="社区代币 Liteloader CC 的图标" width="80" align="right"></a>
+>
+> **🪙 推广时间（作者有钱拿版）：社区代币 Liteloader CC**
+>
+> 号被封了，申诉也没人理 (╯°□°)╯︵ ┻━┻ 一气之下就有了 LiteLoaderCC。没想到来了这么多人，提 issue 的、帮忙转发的，甚至还有拿项目名字去发币的 Σ(°△°|||)
+>
+> 这个币的创建者来找我，问能不能挂 README。我看了一圈，它是我找到的同类币里交易量最高的，那就它了！我就是个普通的开源开发者，也想靠自己的项目赚点钱嘛 (〃▽〃)
+>
+> **不过丑话说在前头 (｀・ω・´)ゞ**
+>
+> - 🙅 **币不是我发的！** 涨跌我管不了，跟软件功能也没关系，不买照样随便用～
+> - 💰 **你交易，我赚钱！** 创建者把创作者手续费 100% 给了我，所以我说的话不中立，别当成买入建议 (¬‿¬)
+> - 📉 **随时可能砸盘，甚至归零！** 交易量高不等于安全，同类币一天跌没的都有。别借钱，亏不起就看个热闹 (＞﹏＜)
+>
+> **反抗 Claude 不用买币！** 关掉遥测、看看它查了你什么、提个 issue、把项目安利给朋友，每一样都比买币管用 (๑•̀ㅂ•́)و✧ **Fuck Claude！**
+>
+> 合约地址：`448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump` · [去 pump.fun 围观](https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump)
+>
+> <sub>不构成投资建议，请遵守你所在地区的法律。</sub>
 
 <p align="center">
   <img src="docs/images/panel.png" alt="LiteLoaderCC 插件加载器首页：版本信息、插件开关与检查更新" width="860">
@@ -72,7 +113,7 @@
 
 ## 安装
 
-**[下载最新版](https://github.com/LiteLoaderCC/LiteloaderCC/releases/latest)** · Windows / macOS（Apple 芯片） · [安装器说明](installer/README.md) · [使用前须知](#风险)
+**[下载最新版](https://github.com/LiteLoaderCC/LiteloaderCC/releases/latest)** · Windows / macOS（Intel 和 Apple 芯片） / Linux（Ubuntu、Debian） · [安装器说明](installer/README.md) · [使用前须知](#风险)
 
 安装器是独立窗口，用来看安装状态和运行日志。平时看数据、管理插件，打开 Claude 里的面板就行。
 
@@ -103,7 +144,7 @@
 
 ## 风险
 
-这是非官方项目，与 Anthropic 无关。安装器会修改本地应用文件。Windows 版未签名，macOS 版使用临时签名（ad hoc），未经 Apple 公证。插件拥有主进程权限，请只使用你信任的插件。修改上报内容可能违反服务条款，本项目不承诺防封。
+这是非官方项目，与 Anthropic 无关。安装器会修改本地应用文件。Windows 版未签名，macOS 版使用临时签名（ad hoc），未经 Apple 公证，Linux 版未签名。插件拥有主进程权限，请只使用你信任的插件。修改上报内容可能违反服务条款，本项目不承诺防封。
 
 ## 许可证
 

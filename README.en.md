@@ -12,14 +12,55 @@
 
 <p align="center"><strong>Plugins for Claude Desktop. Fuck Claude!</strong></p>
 
+> [!IMPORTANT]
+> **WJZ_P: Thank you all for your support and for spreading the word! (・ω・)ノ**
+>
+> | Time (UTC+8) | What happened |
+> | --- | --- |
+> | Dec 27, around 02:00 | I published my full breakdown of `umber-finch` on [LINUX DO](https://linux.do/t/topic/3436061) |
+> | Dec 27, midday | It went up on [V2EX](https://www.v2ex.com/t/1267917) and [Bilibili](https://www.bilibili.com/opus/1286375454288117800), and people began spreading the word |
+> | Dec 28, 11:03 | Anthropic uploaded **20.3155.2**, and `umber-finch` was **gone** |
+>
+> **From my post to its disappearance: about 33 hours.** Now, could that really be a coincidence? (¬‿¬)
+>
+> It's confirmed: Claude Desktop **20.3155.2** has **removed the `umber-finch` device-check module on both Windows and macOS**. The official packages no longer include `umber-finch.bin`, and all related code is gone from `app.asar`. None was found in the Linux build's `app.asar` either.
+>
+> A word of caution, though: it's gone for now, but it could return in a future release, possibly in another form. Other data reporting still deserves attention too. I'll keep following new versions. ( •̀ω•́ )✧
+>
+> So once you're on 20.3155.2, there's not much point in downloading this plugin just to deal with `umber-finch`. But since you've read this far, **how about leaving a Star ⭐ before you go?** (๑•̀ㅂ•́)و✧
+>
+> **Full evidence: [20.3155.2 verification record](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.2/verification.json)** · [Claude risk-control disclosure report](https://github.com/LiteLoaderCC/claude-risk-control-report) · [umber-finch raw evidence](https://github.com/LiteLoaderCC/claude-risk-control-report/tree/main/evidence/umber-finch)
+
 <p align="center">
   <a href="#why-i-built-this">Why I built this</a> ·
   <a href="#what-claude-checks">Privacy findings</a> ·
+  <a href="https://github.com/LiteLoaderCC/claude-risk-control-report">Disclosure report</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#plugins">Plugins</a> ·
   <a href="#build-a-plugin">Developers</a> ·
   <a href="#before-you-install">Risks</a>
 </p>
+
+> [!WARNING]
+> <a href="https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump"><img src="docs/images/community-coin.png" alt="Icon of the community coin Liteloader CC" width="80" align="right"></a>
+>
+> **🪙 Promo time (yes, I get paid): Liteloader CC, a community coin**
+>
+> My account got banned and my appeal went nowhere (╯°□°)╯︵ ┻━┻ so I built LiteLoaderCC. Then a lot of you showed up: filing issues, spreading the word, and even launching coins named after the project Σ(°△°|||)
+>
+> The creator of this one asked if I'd list it here. It had the highest trading volume of the similar coins I found, so here it is! I'm just an ordinary open-source dev who'd like to earn a little from my work (〃▽〃)
+>
+> **Now the serious part (｀・ω・´)ゞ**
+>
+> - 🙅 **I didn't make this coin!** I can't control its price, and the software works exactly the same without it.
+> - 💰 **You trade, I get paid!** Its creator gave me 100% of the creator fees, so I'm not neutral. Don't take this as advice to buy (¬‿¬)
+> - 📉 **It could be dumped or go to zero at any time!** High volume doesn't mean safe, and coins like this can vanish within a day. If you can't afford to lose it, just watch (＞﹏＜)
+>
+> **You don't need a coin to fight back!** Turn off telemetry, see what Claude checks on your machine, file an issue, or tell a friend. Any of those helps more than buying (๑•̀ㅂ•́)و✧ **Fuck Claude!**
+>
+> Contract: `448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump` · [Have a look on pump.fun](https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump)
+>
+> <sub>Not investment advice. Follow the laws where you live.</sub>
 
 <p align="center">
   <img src="docs/images/panel.png" alt="LiteLoaderCC plugin loader home: versions, plugin switches and update checks" width="860">
@@ -73,7 +114,7 @@ Some reported fields people had long suspected, which I can now confirm:
 
 ## Get started
 
-**[Download the latest release](https://github.com/LiteLoaderCC/LiteloaderCC/releases/latest)** · Windows and macOS (Apple silicon) · [Installer guide](installer/README.en.md) · [Before you install](#before-you-install)
+**[Download the latest release](https://github.com/LiteLoaderCC/LiteloaderCC/releases/latest)** · Windows, macOS (Intel and Apple silicon), and Linux (Ubuntu, Debian) · [Installer guide](installer/README.en.md) · [Before you install](#before-you-install)
 
 The installer has its own window for status and logs. To view checks or manage plugins, open the panel inside Claude.
 
@@ -104,7 +145,7 @@ To add a settings page, start with the [plugin developer guide](loader/plugin-ho
 
 ## Before you install
 
-LiteLoaderCC is an independent project, not affiliated with Anthropic. The installer modifies local application files. The Windows installer is unsigned. The macOS installer uses an ad hoc signature and lacks Apple notarization. Plugins run with main-process privileges, so install only plugins you trust. Changing reported data may violate the service's terms. LiteLoaderCC cannot guarantee your account will remain in good standing.
+LiteLoaderCC is an independent project, not affiliated with Anthropic. The installer modifies local application files. The Windows and Linux installers are unsigned. The macOS installer uses an ad hoc signature and lacks Apple notarization. Plugins run with main-process privileges, so install only plugins you trust. Changing reported data may violate the service's terms. LiteLoaderCC cannot guarantee your account will remain in good standing.
 
 ## License
 

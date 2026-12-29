@@ -4,7 +4,7 @@
 
 [Back to LiteLoaderCC](../../README.en.md) · [First plugin](#your-first-plugin) · [Manifest](#manifest) · [Lifecycle](#lifecycle) · [API](#plugin-api) · [Updates](#releases-and-updates) · [Logs](#logs-and-troubleshooting)
 
-This guide covers `claude-plugin-host` 1.3.0. The reference environment is Electron 45.7.0 with Node.js 24.23.0.
+This guide covers `claude-plugin-host` 1.3.2. The reference environment is Electron 45.7.0 with Node.js 24.23.0.
 
 ## Your first plugin
 
@@ -186,6 +186,7 @@ Plugin directory resolution: `CLAUDE_PLUGIN_HOME` first, then the absolute `plug
 | --- | --- |
 | Windows | `%APPDATA%\LiteLoaderCC\plugins` |
 | macOS | `~/Library/Application Support/LiteLoaderCC/plugins` |
+| Linux | `~/.config/LiteLoaderCC/plugins`, or the same folder in `XDG_CONFIG_HOME` |
 
 Look in `<pluginHome>/plugin-host.log` for UTC timestamps and the plugin ID. Logs do not rotate automatically. The `boot` entry shows the directory in use. The host stores settings and disabled IDs in `plugin-host.json`. Quit Claude before editing this file manually. If the file is damaged, the host saves a `.bad` copy and starts with defaults.
 
