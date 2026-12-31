@@ -1,7 +1,7 @@
 <h1 align="center">LiteLoaderCC</h1>
 
 <p align="center">
-  <img src="docs/images/badge.jpg" alt="Claude, you've done nothing but evil! 😡" width="860">
+  <img src="docs/images/badge.en.jpg" alt="Claude, you've done nothing but evil! 😡" width="860">
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
@@ -10,7 +10,14 @@
   <img src="installer/src-tauri/icons/icon.png" alt="LiteLoaderCC" width="180" height="180">
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/434630"><img src="https://trendshift.io/api/badge/trendshift/repositories/434630/daily?language=JavaScript" alt="Trendshift: #3 JavaScript repository of the day" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/434630"><img src="https://trendshift.io/api/badge/trendshift/repositories/434630/daily" alt="Trendshift: #17 repository of the day" width="250" height="55"></a>
+</p>
+
 <p align="center"><strong>Plugins for Claude Desktop. Fuck Claude!</strong></p>
+
+<p align="center">📢 I'm the author of this project, and my X (Twitter) account is <strong><a href="https://x.com/SuperWJZ">@SuperWJZ</a></strong>, not <a href="https://x.com/WildVariable01">@WildVariable01</a>. I just want everyone to know who the author is. Thank you to everyone who helped spread the word and supported this project! (・ω・)ノ</p>
 
 > [!IMPORTANT]
 > **WJZ_P: Thank you all for your support and for spreading the word! (・ω・)ノ**
@@ -24,6 +31,10 @@
 > **From my post to its disappearance: about 33 hours.** Now, could that really be a coincidence? (¬‿¬)
 >
 > It's confirmed: Claude Desktop **20.3155.2** has **removed the `umber-finch` device-check module on both Windows and macOS**. The official packages no longer include `umber-finch.bin`, and all related code is gone from `app.asar`. None was found in the Linux build's `app.asar` either.
+>
+> **A note on Glistening Summit:** after the recent buzz about `cai_glistening_summit`, I also tore down the latest official packages. It was indeed present in the bundled web code of `20.3155.2` (the `SendBrowserReport` browser-report component, switched off in the shipped copy), but it now has zero hits in `app.asar` / `ion-dist.asar` from the latest macOS `20.10192.0` / `20.10192.1` / `20.10767.0` and Windows `20.10192.0` / `20.10192.1` packages. Third-party Sift configuration remains. See the [disclosure report](https://github.com/LiteLoaderCC/claude-risk-control-report).
+>
+> **The third-party Sift beacon is also still there, and I have now captured it live.** Desktop pages load the Sift script from `s-cdn.anthropic.com/js/s-122.js`: the login page (`claude.ai/login`) sends a 1×1 GIF beacon (77 parameters observed, no `ui`), and a new session page after sign-in sends another (79 parameters, now including the plaintext account UUID `ui`). Both carry the device UUID `uu` (from the `__ssid` cookie), session hash `S`, `bk`, `hc`/`fdm` (14 threads / 32 GB observed), `sw`/`sh` (2560×1440), and canvas/audio/WebGL/math/plugins/MIME fingerprint hashes; neither request carried a `Cookie` header, because `uu` is placed directly in the URL. Anti Check now has a **Rewrite Sift browser beacons** switch that replaces these fields before the beacon leaves. See the [sanitized capture](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/sift/capture-2026-12-30.json) and the [disclosure report](https://github.com/LiteLoaderCC/claude-risk-control-report).
 >
 > A word of caution, though: it's gone for now, but it could return in a future release, possibly in another form. Other data reporting still deserves attention too. I'll keep following new versions. ( •̀ω•́ )✧
 >
@@ -42,23 +53,26 @@
 </p>
 
 > [!WARNING]
-> <a href="https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump"><img src="docs/images/community-coin.png" alt="Icon of the community coin Liteloader CC" width="80" align="right"></a>
->
-> **🪙 Promo time (yes, I get paid): Liteloader CC, a community coin**
+> **🪙 Promo time (yes, I get paid): community coins**
 >
 > My account got banned and my appeal went nowhere (╯°□°)╯︵ ┻━┻ so I built LiteLoaderCC. Then a lot of you showed up: filing issues, spreading the word, and even launching coins named after the project Σ(°△°|||)
 >
-> The creator of this one asked if I'd list it here. It had the highest trading volume of the similar coins I found, so here it is! I'm just an ordinary open-source dev who'd like to earn a little from my work (〃▽〃)
+> The creator of Liteloader CC asked if I'd list it here. It had the highest trading volume of the similar coins I found at the time, so I did. Then someone launched SUMMIT and set me as a fee recipient too, so here they both are! I'm just an ordinary open-source dev who'd like to earn a little from my work (〃▽〃)
 >
 > **Now the serious part (｀・ω・´)ゞ**
 >
-> - 🙅 **I didn't make this coin!** I can't control its price, and the software works exactly the same without it.
-> - 💰 **You trade, I get paid!** Its creator gave me 100% of the creator fees, so I'm not neutral. Don't take this as advice to buy (¬‿¬)
+> - 🙅 **I didn't make any of these coins!** I can't control their prices, and the software works exactly the same without them.
+> - 💰 **You trade, I get paid!** The creator of Liteloader CC gave me 100% of the creator fees, and I collect creator fees from SUMMIT too, so I'm not neutral. Don't take this as advice to buy (¬‿¬)
 > - 📉 **It could be dumped or go to zero at any time!** High volume doesn't mean safe, and coins like this can vanish within a day. If you can't afford to lose it, just watch (＞﹏＜)
+> - 🧊 **You may not be able to sell!** Coins like these are often so thinly traded that a few sellers can wipe out the price. The market cap on the page is not money you can actually get (´-﹏-`；)
+> - 🔍 **Being listed here is not an endorsement!** I haven't vetted the creators or who holds the supply. Copycats are common, and I will never DM you to buy a coin or ask for your seed phrase (｀へ´)
 >
 > **You don't need a coin to fight back!** Turn off telemetry, see what Claude checks on your machine, file an issue, or tell a friend. Any of those helps more than buying (๑•̀ㅂ•́)و✧ **Fuck Claude!**
 >
-> Contract: `448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump` · [Have a look on pump.fun](https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump)
+> | Icon | pump.fun link |
+> | :---: | :--- |
+> | <a href="https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump"><img src="docs/images/community-coin.png" alt="Icon of the community coin Liteloader CC" width="56"></a> | **Liteloader CC**<br>[https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump](https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump) |
+> | <a href="https://pump.fun/coin/BrNxH7JUjbqFkWeZKCtEvDHVCiaES8dK8Y97MgUjpump"><img src="docs/images/community-coin-summit.png" alt="Icon of the community coin Glistening Summit (SUMMIT)" width="56"></a> | **Glistening Summit (SUMMIT)**<br>[https://pump.fun/coin/BrNxH7JUjbqFkWeZKCtEvDHVCiaES8dK8Y97MgUjpump](https://pump.fun/coin/BrNxH7JUjbqFkWeZKCtEvDHVCiaES8dK8Y97MgUjpump) |
 >
 > <sub>Not investment advice. Follow the laws where you live.</sub>
 
@@ -138,7 +152,7 @@ The installer has its own window for status and logs. To view checks or manage p
 | Plugin | What it does |
 | --- | --- |
 | `liteloader-home` · Built in | Adds the sign-in shortcut, plugin panel, version information, update checks, and Claude Code privacy switches. |
-| [Anti Check](https://github.com/LiteLoaderCC/LiteloaderCC-AntiCheck/blob/main/README.en.md) · Built in | Shows device checks and their original values. |
+| [Anti Check](https://github.com/LiteLoaderCC/LiteloaderCC-AntiCheck/blob/main/README.en.md) · Built in | Shows device checks and their original values; can also rewrite Sift browser beacons. |
 | [Network Inspector](https://github.com/LiteLoaderCC/LiteloaderCC-NetworkInspector/blob/main/README.en.md) | Shows network requests made by Claude Desktop. |
 | [DevTools on F12](https://github.com/LiteLoaderCC/LiteloaderCC-Devtools/blob/main/README.en.md) | Opens Developer Tools with F12. |
 

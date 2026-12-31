@@ -10,7 +10,14 @@
   <img src="installer/src-tauri/icons/icon.png" alt="LiteLoaderCC" width="180" height="180">
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/434630"><img src="https://trendshift.io/api/badge/trendshift/repositories/434630/daily?language=JavaScript" alt="Trendshift JavaScript 日榜第 3 名" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/434630"><img src="https://trendshift.io/api/badge/trendshift/repositories/434630/daily" alt="Trendshift 全站日榜第 17 名" width="250" height="55"></a>
+</p>
+
 <p align="center"><strong>给 Claude Desktop 装上插件，Fuck Claude！</strong></p>
+
+<p align="center">📢 本项目作者的推特（X）账号是 <strong><a href="https://x.com/SuperWJZ">@SuperWJZ</a></strong>，不是 <a href="https://x.com/WildVariable01">@WildVariable01</a>，希望大家知道我才是作者。感谢所有帮忙传播和支持的朋友！(・ω・)ノ</p>
 
 > [!IMPORTANT]
 > **WJZ_P：感谢大家的传播与支持！(・ω・)ノ**
@@ -24,6 +31,10 @@
 > **从发帖到模块消失，只过了约 33 小时。** 这到底是不是巧合呢？(¬‿¬)
 >
 > 现已确认：Claude 桌面端 **20.3155.2** 的 **Windows 和 macOS 版均已移除 `umber-finch` 设备检查模块**。官方安装包中不再包含 `umber-finch.bin`，`app.asar` 中的相关代码也已全部消失；Linux 版的 `app.asar` 中同样没有发现。
+>
+> **顺带说一下 Glistening Summit：** 针对最近外网热议的 `cai_glistening_summit`，我也拆了最新官方包。它确实出现在 `20.3155.2` 的随包网页代码里（`SendBrowserReport` 浏览器上报组件，随包副本中默认关闭），但在最新版 macOS `20.10192.0` / `20.10192.1` / `20.10767.0` 与 Windows `20.10192.0` / `20.10192.1` 的 `app.asar` / `ion-dist.asar` 中已经零命中。第三方 Sift 配置仍在。详见[披露报告](https://github.com/LiteLoaderCC/claude-risk-control-report)。
+>
+> **第三方 Sift 信标也还在，而且已经实机抓到。** 桌面端页面会从 `s-cdn.anthropic.com/js/s-122.js` 加载 Sift 脚本：登录页（`claude.ai/login`）先发一次 1×1 GIF 信标（实测 77 个参数，无 `ui`），登录后的新会话页再发一次（79 个参数，含明文账户 UUID `ui`）。两次都带着设备 UUID `uu`（来自 `__ssid` cookie）、会话哈希 `S`、`bk`，以及 `hc`/`fdm`（实测 14 线程 / 32 GB）、`sw`/`sh`（2560×1440）和 canvas/音频/WebGL/math/插件/MIME 指纹哈希；请求没有 `Cookie` 头，`uu` 直接拼在 URL 里。Anti Check 已加入「改写 Sift 浏览器上报」开关，可在信标发出前改写这些字段。抓包见[脱敏记录](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/sift/capture-2026-12-30.json)，字段与脚本分析见[披露报告](https://github.com/LiteLoaderCC/claude-risk-control-report)。
 >
 > 不过还是要提醒大家：现在下掉了，不代表以后不会再加回来，也可能换一种形式出现，其他数据上报也仍需留意。后续版本我会继续关注。( •̀ω•́ )✧
 >
@@ -42,23 +53,26 @@
 </p>
 
 > [!WARNING]
-> <a href="https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump"><img src="docs/images/community-coin.png" alt="社区代币 Liteloader CC 的图标" width="80" align="right"></a>
->
-> **🪙 推广时间（作者有钱拿版）：社区代币 Liteloader CC**
+> **🪙 推广时间（作者有钱拿版）：社区代币列表**
 >
 > 号被封了，申诉也没人理 (╯°□°)╯︵ ┻━┻ 一气之下就有了 LiteLoaderCC。没想到来了这么多人，提 issue 的、帮忙转发的，甚至还有拿项目名字去发币的 Σ(°△°|||)
 >
-> 这个币的创建者来找我，问能不能挂 README。我看了一圈，它是我找到的同类币里交易量最高的，那就它了！我就是个普通的开源开发者，也想靠自己的项目赚点钱嘛 (〃▽〃)
+> Liteloader CC 的创建者来找我，问能不能挂 README。我看了一圈，它是我当时找到的同类币里交易量最高的，就挂上了。后来又有人发了 SUMMIT，也把我设成了手续费的领取人，那就一起放上来！我就是个普通的开源开发者，也想靠自己的项目赚点钱嘛 (〃▽〃)
 >
 > **不过丑话说在前头 (｀・ω・´)ゞ**
 >
-> - 🙅 **币不是我发的！** 涨跌我管不了，跟软件功能也没关系，不买照样随便用～
-> - 💰 **你交易，我赚钱！** 创建者把创作者手续费 100% 给了我，所以我说的话不中立，别当成买入建议 (¬‿¬)
+> - 🙅 **这些币都不是我发的！** 涨跌我管不了，跟软件功能也没关系，不买照样随便用～
+> - 💰 **你交易，我赚钱！** Liteloader CC 的创建者把创作者手续费 100% 给了我，SUMMIT 的手续费我也在领，所以我说的话不中立，别当成买入建议 (¬‿¬)
 > - 📉 **随时可能砸盘，甚至归零！** 交易量高不等于安全，同类币一天跌没的都有。别借钱，亏不起就看个热闹 (＞﹏＜)
+> - 🧊 **盘子小，想卖不一定卖得掉！** 这类币往往几个人一卖价格就穿了，页面上显示的市值不等于你能拿到手的钱 (´-﹏-`；)
+> - 🔍 **上了列表不等于我担保！** 我没审查过发币的人和持仓分布。同名币、仿冒币很多，我也不会私信叫你买币或者要你的助记词 (｀へ´)
 >
 > **反抗 Claude 不用买币！** 关掉遥测、看看它查了你什么、提个 issue、把项目安利给朋友，每一样都比买币管用 (๑•̀ㅂ•́)و✧ **Fuck Claude！**
 >
-> 合约地址：`448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump` · [去 pump.fun 围观](https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump)
+> | 头像 | pump.fun 链接（点击直达） |
+> | :---: | :--- |
+> | <a href="https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump"><img src="docs/images/community-coin.png" alt="社区代币 Liteloader CC 的图标" width="56"></a> | **Liteloader CC**<br>[https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump](https://pump.fun/coin/448BLauyZz8SxTw9g2SofnC1aVNq63JiNeKjajqppump) |
+> | <a href="https://pump.fun/coin/BrNxH7JUjbqFkWeZKCtEvDHVCiaES8dK8Y97MgUjpump"><img src="docs/images/community-coin-summit.png" alt="社区代币 Glistening Summit (SUMMIT) 的图标" width="56"></a> | **Glistening Summit (SUMMIT)**<br>[https://pump.fun/coin/BrNxH7JUjbqFkWeZKCtEvDHVCiaES8dK8Y97MgUjpump](https://pump.fun/coin/BrNxH7JUjbqFkWeZKCtEvDHVCiaES8dK8Y97MgUjpump) |
 >
 > <sub>不构成投资建议，请遵守你所在地区的法律。</sub>
 
@@ -137,7 +151,7 @@
 | 插件 | 用途 |
 | --- | --- |
 | `liteloader-home` · 内置 | 登录页入口、插件面板、版本和更新、Claude Code 隐私开关 |
-| [Anti Check](https://github.com/LiteLoaderCC/LiteloaderCC-AntiCheck/blob/main/README.md) · 内置 | 查看设备检查项及原始值 |
+| [Anti Check](https://github.com/LiteLoaderCC/LiteloaderCC-AntiCheck/blob/main/README.md) · 内置 | 查看设备检查项及原始值，支持改写 Sift 浏览器上报 |
 | [Network Inspector](https://github.com/LiteLoaderCC/LiteloaderCC-NetworkInspector/blob/main/README.md) | 查看桌面端发出的网络请求 |
 | [DevTools on F12](https://github.com/LiteLoaderCC/LiteloaderCC-Devtools/blob/main/README.md) | 按 F12 打开开发者工具 |
 
